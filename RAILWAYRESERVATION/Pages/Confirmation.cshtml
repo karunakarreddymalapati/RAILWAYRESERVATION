@@ -1,0 +1,30 @@
+﻿@page
+@model RailwayReservation.Pages.ConfirmationModel
+
+<h1>Booking Confirmation</h1>
+
+@if (Model.Booking == null)
+{
+    <p>Booking not found.</p>
+}
+else
+{
+    <h2>Ticket booked successfully!</h2>
+
+    <p><strong>Booking ID:</strong> @Model.Booking.BookingId</p>
+    <p><strong>Passenger:</strong> @Model.Booking.PassengerName</p>
+    <p><strong>Phone:</strong> @Model.Booking.PhoneNumber</p>
+    <p><strong>Train:</strong> @Model.Booking.Train?.TrainName</p>
+    <p><strong>Train Number:</strong> @Model.Booking.Train?.TrainNumber</p>
+    <p><strong>From:</strong> @Model.Booking.Train?.FromStation</p>
+    <p><strong>To:</strong> @Model.Booking.Train?.ToStation</p>
+    <p><strong>Journey Date:</strong> @Model.Booking.JourneyDate.ToString("dd-MM-yyyy")</p>
+    <p><strong>Passengers:</strong> @Model.Booking.NumberOfPassengers</p>
+    <p><strong>Total Fare:</strong> ₹@Model.Booking.TotalFare</p>
+    <p><strong>Status:</strong> @Model.Booking.Status</p>
+
+    <button onclick="window.print()">Print Confirmation</button>
+}
+
+<p><a asp-page="/Search">Search Another Train</a></p>
+<a asp-page="/Index">Home</a>

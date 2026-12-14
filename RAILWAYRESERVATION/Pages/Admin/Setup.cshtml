@@ -1,0 +1,131 @@
+﻿
+@page
+@model RailwayReservation.Pages.Admin.SetupModel
+
+@{
+    ViewData["Title"] = "Admin Registration";
+}
+
+<div class="container" style="max-width:500px; margin-top:50px;">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center mb-4">
+            Admin Registration
+        </h2>
+
+        <form method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <!-- Username -->
+            <div class="mb-3">
+
+                <label asp-for="Username"
+                       class="form-label">
+                    Username
+                </label>
+
+                <input asp-for="Username"
+                       class="form-control"
+                       placeholder="Enter username" />
+
+                <span asp-validation-for="Username"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+
+                <label asp-for="Email"
+                       class="form-label">
+                    Email
+                </label>
+
+                <input asp-for="Email"
+                       type="email"
+                       class="form-control"
+                       placeholder="Enter email" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+
+                <label asp-for="Password"
+                       class="form-label">
+                    Password
+                </label>
+
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control"
+                       minlength="8"
+                       maxlength="12"
+                       pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,12}"
+                       title="Password must be 8 to 12 characters and contain at least one uppercase letter, one lowercase letter, one number, and one special symbol."
+                       placeholder="Enter password" />
+
+                <span asp-validation-for="Password"
+                      class="text-danger">
+                </span>
+
+                <small class="text-muted">
+                    Password must be 8-12 characters and contain
+                    uppercase, lowercase, number and special symbol.
+                </small>
+
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+
+                <label asp-for="ConfirmPassword"
+                       class="form-label">
+                    Confirm Password
+                </label>
+
+                <input asp-for="ConfirmPassword"
+                       type="password"
+                       class="form-control"
+                       placeholder="Confirm password" />
+
+                <span asp-validation-for="ConfirmPassword"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <!-- Register Button -->
+            <button type="submit"
+                    class="btn btn-success w-100">
+                Register Admin
+            </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+
+            <a asp-page="/Admin/Login">
+                Already registered? Admin Login
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

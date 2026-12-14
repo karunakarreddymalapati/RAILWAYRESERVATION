@@ -1,0 +1,109 @@
+﻿@page
+@model RailwayReservation.Pages.CancelTicketModel
+
+@{
+    ViewData["Title"] = "Cancel Ticket";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">Cancel Ticket</h3>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Booking == null)
+            {
+                <div class="alert alert-danger">
+                    Booking not found.
+                </div>
+            }
+            else
+            {
+                <h5 class="mb-3">Booking Details</h5>
+
+                <table class="table table-bordered">
+
+                    <tr>
+                        <th>Booking Reference</th>
+                        <td>@Model.Booking.BookingReference</td>
+                    </tr>
+
+                    <tr>
+                        <th>Booking ID</th>
+                        <td>@Model.Booking.BookingId</td>
+                    </tr>
+
+                    <tr>
+                        <th>Train</th>
+                        <td>@Model.Booking.Train?.TrainName</td>
+                    </tr>
+
+                    <tr>
+                        <th>Total Fare</th>
+                        <td>
+                            ₹@Model.Booking.TotalFare.ToString("N2")
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+                        <td>@Model.Booking.Status</td>
+                    </tr>
+
+                </table>
+
+                @if (Model.Booking.Status != "Cancelled")
+                {
+                    <div class="alert alert-warning">
+
+                        <strong>Are you sure you want to cancel this ticket?</strong>
+
+                        <br />
+
+                        Refund Amount:
+                        <strong>
+                            ₹@Model.Booking.TotalFare.ToString("N2")
+                        </strong>
+
+                    </div>
+
+                    <form method="post">
+
+                        <input type="hidden"
+                               name="bookingId"
+                               value="@Model.Booking.BookingId" />
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            ❌ Cancel Ticket & Refund
+                        </button>
+
+                        <a asp-page="/Admin/BookingHistory"
+                           class="btn btn-secondary">
+                            Back
+                        </a>
+
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-danger">
+                        This ticket is already cancelled.
+                    </div>
+
+                    <a asp-page="/Admin/BookingHistory"
+                       class="btn btn-secondary">
+                        Back to Booking History
+                    </a>
+                }
+            }
+
+        </div>
+
+    </div>
+
+</div>

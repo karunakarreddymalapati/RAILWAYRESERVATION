@@ -1,0 +1,25 @@
+﻿@page
+@model RailwayReservation.Pages.PaymentSuccessModel
+
+<div class="container mt-5">
+
+    @if (Model.Booking != null)
+    {
+        <div class="card shadow p-4 text-center">
+
+            <h1 class="text-success">
+                ✓ Ticket Confirmed!
+            </h1>
+
+            <h4>Booking ID: @Model.Booking.BookingId</h4>
+
+            <h5>Passenger: @Model.Booking.PassengerName</h5>
+
+            <h5>Amount: ₹@Model.Booking.TotalFare</h5>
+
+            <p>Status: @Model.Booking.Status</p>
+
+        </div>
+    }
+
+</div>

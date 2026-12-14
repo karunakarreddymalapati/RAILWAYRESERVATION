@@ -1,0 +1,311 @@
+﻿@page
+@model RailwayReservation.Pages.PassengerDetailsModel
+
+@{
+    ViewData["Title"] = "Passenger Details";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Passenger Details</h2>
+
+    <!-- JOURNEY INFORMATION -->
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h4>Journey Details</h4>
+
+        <hr />
+
+        <p>
+            <strong>Train:</strong>
+            @Model.TrainNumber -
+            @Model.TrainName
+        </p>
+
+        <p>
+            <strong>From:</strong>
+            @Model.FromStation
+            (@Model.DepartureTime)
+        </p>
+
+        <p>
+            <strong>To:</strong>
+            @Model.ToStation
+            (@Model.ArrivalTime)
+        </p>
+
+        <p>
+            <strong>Class:</strong>
+            @Model.TravelClass
+        </p>
+
+        <p>
+            <strong>Journey Date:</strong>
+            @Model.JourneyDate.ToString("dd-MM-yyyy")
+        </p>
+
+    </div>
+
+    <!-- PASSENGER FORM -->
+
+    <form method="post">
+
+        <input type="hidden"
+               asp-for="TrainNumber" />
+
+        <input type="hidden"
+               asp-for="TrainName" />
+
+        <input type="hidden"
+               asp-for="FromStation" />
+
+        <input type="hidden"
+               asp-for="ToStation" />
+
+        <input type="hidden"
+               asp-for="DepartureTime" />
+
+        <input type="hidden"
+               asp-for="ArrivalTime" />
+
+        <input type="hidden"
+               asp-for="TravelClass" />
+
+        <input type="hidden"
+               asp-for="JourneyDate" />
+
+        <input type="hidden"
+               asp-for="PassengerCount" />
+
+        <!-- CONTACT -->
+
+        <div class="card shadow-sm p-4 mb-4">
+
+            <h4>Contact Details</h4>
+
+            <hr />
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Email
+                </label>
+
+                <input asp-for="PassengerEmail"
+                       type="email"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="PassengerEmail"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Phone Number
+                </label>
+
+                <input asp-for="PassengerPhone"
+                       type="tel"
+                       class="form-control"
+                       required />
+
+                <span asp-validation-for="PassengerPhone"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- PASSENGERS -->
+        @for (int i = 0;
+                      i < Model.Passengers.Count;
+                      i++)
+        {
+            <div class="card shadow-sm p-4 mb-4">
+
+                <h4>
+                    Passenger @(i + 1)
+                </h4>
+
+                <hr />
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Passenger Name
+                    </label>
+
+                    <input asp-for="Passengers[i].PassengerName"
+                           class="form-control"
+                           required />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Age
+                    </label>
+
+                    <input asp-for="Passengers[i].Age"
+                           type="number"
+                           min="1"
+                           max="120"
+                           class="form-control"
+                           required />
+
+                    <small class="text-muted">
+                        Passengers above 60 years must get a
+                        Lower Berth.
+                    </small>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Gender
+                    </label>
+
+                    <select asp-for="Passengers[i].Gender"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            Select Gender
+                        </option>
+
+                        <option value="Male">
+                            Male
+                        </option>
+
+                        <option value="Female">
+                            Female
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Berth Preference
+                    </label>
+
+                    <select asp-for="Passengers[i].BerthPreference"
+                            class="form-select"
+                            required>
+
+                        <option value="Any">
+                            Any Berth
+                        </option>
+
+                        <option value="Lower">
+                            Lower
+                        </option>
+
+                        @if (Model.TravelClass != "2AC")
+                        {
+                            <option value="Middle">
+                                Middle
+                            </option>
+                        }
+
+                        <option value="Upper">
+                            Upper
+                        </option>
+
+                        <option value="Side Lower">
+                            Side Lower
+                        </option>
+
+                        <option value="Side Upper">
+                            Side Upper
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+        }
+
+        <!-- MESSAGE -->
+        @if (!string.IsNullOrWhiteSpace(Model.Message))
+        {
+            <div class="alert alert-warning">
+
+                @Model.Message
+
+            </div>
+        }
+
+        <!-- VALIDATION -->
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3">
+        </div>
+
+        <!-- SUBMIT -->
+
+        <button type="submit"
+                class="btn btn-primary btn-lg">
+
+            Continue to Booking Summary
+
+        </button>
+
+    </form>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (Model.ShowAnyAvailableConfirmation)
+    {
+        <script>
+
+            window.addEventListener("load", function () {
+
+                var answer = confirm(
+                    "@Html.Raw(Model.Message.Replace("\"", "\\\""))"
+                    + "\n\nWould you like any available berth?"
+                );
+
+                if (answer) {
+
+                    var form =
+                        document.querySelector("form");
+
+                    var hidden =
+                        document.createElement("input");
+
+                    hidden.type = "hidden";
+
+                    hidden.name = "UseAnyAvailable";
+
+                    hidden.value = "true";
+
+                    form.appendChild(hidden);
+
+                    form.submit();
+                }
+
+            });
+
+        </script>
+    }
+}

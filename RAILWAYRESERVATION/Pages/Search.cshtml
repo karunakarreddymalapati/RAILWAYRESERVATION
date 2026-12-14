@@ -1,0 +1,239 @@
+﻿@page
+@model RailwayReservation.Pages.SearchModel
+
+@{
+    ViewData["Title"] = "Search Trains";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-end align-items-center gap-2 mb-4">
+
+        <a asp-page="/Admin/TransactionHistory"
+           class="text-decoration-none">
+
+            <div class="alert alert-success mb-0">
+
+                <strong>💰 Admin Balance:</strong>
+
+                ₹@Model.AdminBalance.ToString("N2")
+
+                <small class="d-block text-dark mt-1">
+                    Click to view transaction history
+                </small>
+
+            </div>
+
+        </a>
+
+        <a asp-page="/Admin/AddBalance"
+           class="btn btn-success">
+            ➕ Add Balance
+        </a>
+
+        <a asp-page="/Admin/BookingHistory"
+           class="btn btn-dark">
+            📋 Admin Booking History
+        </a>
+
+    </div>
+
+    <h2 class="mb-4">
+        Search Trains
+    </h2>
+
+    <form method="get"
+          class="card p-4 shadow-sm">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                From
+            </label>
+
+            <input asp-for="FromStation"
+                   class="form-control"
+                   placeholder="Example: Bengaluru"
+                   required />
+
+            <small class="text-muted">
+                Nearby stations within 30 km will also be considered.
+            </small>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                To
+            </label>
+
+            <input asp-for="ToStation"
+                   class="form-control"
+                   placeholder="Example: Gooty"
+                   required />
+
+            <small class="text-muted">
+                Nearby stations within 30 km will also be considered.
+            </small>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Journey Date
+            </label>
+
+            <input asp-for="JourneyDate"
+                   type="date"
+                   class="form-control"
+                   min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                   max="@DateTime.Today.AddDays(45).ToString("yyyy-MM-dd")"
+                   required />
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary w-100">
+            🔍 Search Trains
+        </button>
+
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-info mt-4">
+            @Model.Message
+        </div>
+    }
+
+    @if (Model.Trains.Count > 0)
+    {
+        <div class="alert alert-success mt-4">
+
+            <strong>
+                @Model.Trains.Count train(s) found.
+            </strong>
+
+            <br />
+
+            Actual train stations within approximately
+            30 km of the searched locations are considered.
+
+        </div>
+
+        <h3 class="mt-4">
+            Available Trains
+        </h3>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped mt-3">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>
+                            Train Number
+                        </th>
+
+                        <th>
+                            Train Name
+                        </th>
+
+                        <th>
+                            Actual From
+                        </th>
+
+                        <th>
+                            Departure
+                        </th>
+
+                        <th>
+                            Actual To
+                        </th>
+
+                        <th>
+                            Arrival
+                        </th>
+
+                        <th>
+                            Journey Distance
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var train in Model.Trains)
+                    {
+                        <tr>
+
+                            <td>
+                                @train.TrainNumber
+                            </td>
+
+                            <td>
+                                @train.TrainName
+                            </td>
+
+                            <td>
+                                <strong>
+                                    @train.FromStation
+                                </strong>
+                            </td>
+
+                            <td>
+                                @train.DepartureTime
+                            </td>
+
+                            <td>
+                                <strong>
+                                    @train.ToStation
+                                </strong>
+                            </td>
+
+                            <td>
+                                @train.ArrivalTime
+                            </td>
+
+                            <td>
+                                @train.Distance.ToString("0.##") km
+                            </td>
+
+                            <td>
+
+                                <a asp-page="/CheckSeats"
+                                   asp-route-trainNumber="@train.TrainNumber"
+                                   asp-route-trainName="@train.TrainName"
+                                   asp-route-fromStation="@train.FromStation"
+                                   asp-route-toStation="@train.ToStation"
+                                   asp-route-departureTime="@train.DepartureTime"
+                                   asp-route-arrivalTime="@train.ArrivalTime"
+                                   asp-route-journeyDate="@Model.JourneyDate.ToString("yyyy-MM-dd")"
+                                   class="btn btn-primary btn-sm">
+
+                                    Continue
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+</div>

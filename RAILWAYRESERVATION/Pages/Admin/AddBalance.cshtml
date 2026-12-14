@@ -1,0 +1,89 @@
+﻿@page
+@model RailwayReservation.Pages.Admin.AddBalanceModel
+
+@{
+    ViewData["Title"] = "Add Admin Balance";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white text-center">
+                    <h3 class="mb-0">
+                        💰 Add Admin Balance
+                    </h3>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="alert alert-info text-center">
+
+                        <strong>Current Balance</strong>
+
+                        <h3 class="mt-2 mb-0">
+                            ₹@Model.CurrentBalance.ToString("N2")
+                        </h3>
+
+                    </div>
+
+                    <form method="post">
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Amount"
+                                   class="form-label">
+                                Enter Amount
+                            </label>
+
+                            <input asp-for="Amount"
+                                   type="number"
+                                   class="form-control"
+                                   min="1"
+                                   step="0.01"
+                                   placeholder="Enter amount"
+                                   required />
+
+                            <span asp-validation-for="Amount"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success w-100">
+                            ➕ Add Balance
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-3">
+
+                        <a asp-page="/Search"
+                           class="btn btn-secondary">
+                            ← Back to Train Search
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,248 @@
+﻿@page
+@model RailwayReservation.Pages.Admin.BookingHistoryModel
+
+@{
+    ViewData["Title"] = "Admin Booking History";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white text-center">
+            <h2 class="mb-0">📋 Admin Booking History</h2>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-info">
+                <strong>Admin View:</strong>
+                This page displays all railway ticket bookings.
+                Click the <strong>Booking ID</strong> to view complete booking details.
+            </div>
+
+            @if (Model.Bookings.Count == 0)
+            {
+                <div class="alert alert-warning">
+                    No bookings found.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-striped align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>Booking ID</th>
+
+                                <th>Booking Reference</th>
+
+                                <th>Passenger</th>
+
+                                <th>Train</th>
+
+                                <th>From</th>
+
+                                <th>To</th>
+
+                                <th>Journey Date</th>
+
+                                <th>Class</th>
+
+                                <th>Passengers</th>
+
+                                <th>Fare</th>
+
+                                <th>Status</th>
+
+                                <th>Action</th>
+
+                                <th>Booking Date</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var booking in Model.Bookings)
+                            {
+                                <tr>
+
+                                    <!-- BOOKING ID -->
+
+                                    <td>
+
+                                        <a asp-page="/Admin/BookingDetails"
+                                           asp-route-id="@booking.BookingId"
+                                           class="fw-bold text-primary text-decoration-none">
+
+                                            @booking.BookingId
+
+                                        </a>
+
+                                    </td>
+
+
+                                    <!-- BOOKING REFERENCE -->
+
+                                    <td>
+                                        <strong>
+                                            @booking.BookingReference
+                                        </strong>
+                                    </td>
+
+
+                                    <!-- PASSENGER -->
+
+                                    <td>
+
+                                        @if (booking.Passengers != null &&
+                                             booking.Passengers.Count > 0)
+                                        {
+                                            @booking.Passengers.First().PassengerName
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                N/A
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- TRAIN -->
+
+                                    <td>
+
+                                        @if (booking.Train != null)
+                                        {
+                                            <strong>
+                                                @booking.Train.TrainNumber
+                                            </strong>
+
+                                            <br />
+
+                                            <small>
+                                                @booking.Train.TrainName
+                                            </small>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                N/A
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- FROM -->
+
+                                    <td>
+                                        @booking.FromStation
+                                    </td>
+
+
+                                    <!-- TO -->
+
+                                    <td>
+                                        @booking.ToStation
+                                    </td>
+
+
+                                    <!-- JOURNEY DATE -->
+
+                                    <td>
+                                        @booking.JourneyDate.ToString("dd-MM-yyyy")
+                                    </td>
+
+
+                                    <!-- CLASS -->
+
+                                    <td>
+                                        @booking.TravelClass
+                                    </td>
+
+
+                                    <!-- PASSENGERS -->
+
+                                    <td>
+                                        @(booking.Passengers?.Count ?? 0)
+                                    </td>
+
+
+                                    <!-- FARE -->
+
+                                    <td>
+                                        ₹@booking.TotalFare.ToString("N2")
+                                    </td>
+
+
+                                    <!-- STATUS -->
+
+                                    <td>
+
+                                        @if (booking.Status == "Confirmed")
+                                        {
+                                            <span class="badge bg-success">
+                                                Confirmed
+                                            </span>
+                                        }
+                                        else if (booking.Status == "Cancelled")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Cancelled
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @booking.Status
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ACTION -->
+
+                                    <td>
+
+                                        <a asp-page="/Admin/BookingDetails"
+                                           asp-route-id="@booking.BookingId"
+                                           class="btn btn-primary btn-sm">
+
+                                            View Details
+
+                                        </a>
+
+                                    </td>
+
+
+                                    <!-- BOOKING DATE -->
+
+                                    <td>
+                                        @booking.BookingDate.ToString("dd-MM-yyyy HH:mm")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

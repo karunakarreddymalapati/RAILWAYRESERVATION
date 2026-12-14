@@ -1,0 +1,26 @@
+﻿@page
+@model RailwayReservation.Pages.Admin.VerifyEmailModel
+
+<h2>Verify Admin Email</h2>
+
+<p>Enter the six-digit OTP sent to your email.</p>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" type="email" readonly class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Otp">OTP</label>
+        <input asp-for="Otp" class="form-control"
+               maxlength="6" minlength="6"
+               inputmode="numeric" required />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Verify Email
+    </button>
+</form>
+
+<p style="color:red">@Model.Message</p>

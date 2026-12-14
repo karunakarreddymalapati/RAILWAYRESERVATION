@@ -1,0 +1,45 @@
+﻿
+@page
+@model RailwayReservation.Pages.Admin.RegisterModel
+
+<h2>Admin Registration</h2>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <p>@Model.Message</p>
+}
+
+<form method="post">
+
+    <div>
+        <label>Username</label>
+        <input asp-for="Username" required />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password"
+               type="password"
+               minlength="12"
+               pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{12,}"
+               title="Use at least 12 characters, uppercase, lowercase, a number and a symbol."
+               required />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Confirm Password</label>
+        <input asp-for="ConfirmPassword"
+               type="password"
+               minlength="12"
+               required />
+    </div>
+
+    <br />
+
+    <button type="submit">Register Admin</button>
+
+</form>

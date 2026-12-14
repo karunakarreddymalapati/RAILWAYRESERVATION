@@ -1,0 +1,42 @@
+﻿@page
+@model RailwayReservation.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Railway Reservation";
+}
+
+<div style="text-align:center; margin-top:80px;">
+
+    <h1>Welcome to Railways</h1>
+
+    <p>Welcome to Railway Reservation</p>
+
+    <div style="margin-top:40px;">
+
+        <!-- ADMIN REGISTRATION -->
+        <a asp-page="/Admin/Setup"
+           style="background-color:#198754;
+            color:white;
+            padding:14px 25px;
+            text-decoration:none;
+            border-radius:6px;
+            margin:10px;
+            display:inline-block;">
+            Admin Registration
+        </a>
+
+        <!-- ADMIN LOGIN -->
+        <a asp-page="/Admin/Login"
+           style="background-color:#0d6efd;
+            color:white;
+            padding:14px 25px;
+            text-decoration:none;
+            border-radius:6px;
+            margin:10px;
+            display:inline-block;">
+            Admin Login
+        </a>
+
+    </div>
+
+</div>

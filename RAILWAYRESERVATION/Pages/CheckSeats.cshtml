@@ -1,0 +1,201 @@
+﻿@page
+@model RailwayReservation.Pages.CheckSeatsModel
+
+@{
+    ViewData["Title"] = "Check Seat Availability";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        Check Seat Availability
+    </h2>
+
+    <!-- JOURNEY DETAILS -->
+
+    <div class="card p-3 mb-4 shadow-sm">
+
+        <h4>@Model.TrainName</h4>
+
+        <p>
+            <strong>Train Number:</strong>
+            @Model.TrainNumber
+        </p>
+
+        <p>
+            <strong>From:</strong>
+            @Model.FromStation
+            (@Model.DepartureTime)
+        </p>
+
+        <p>
+            <strong>To:</strong>
+            @Model.ToStation
+            (@Model.ArrivalTime)
+        </p>
+
+        <p>
+            <strong>Journey Date:</strong>
+            @Model.JourneyDate.ToString("dd-MM-yyyy")
+        </p>
+
+        @if (Model.Distance > 0)
+        {
+            <p class="mb-0">
+                <strong>Journey Distance:</strong>
+                @Model.Distance km
+            </p>
+        }
+
+    </div>
+
+
+    <!-- MESSAGE -->
+    @if (!string.IsNullOrWhiteSpace(Model.Message))
+    {
+        <div class="alert alert-warning">
+            @Model.Message
+        </div>
+    }
+
+
+    <!-- SEAT AVAILABILITY -->
+    @if (Model.Seats.Count > 0)
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>
+                            Class
+                        </th>
+
+                        <th>
+                            Total Seats
+                        </th>
+
+                        <th>
+                            Booked Seats
+                        </th>
+
+                        <th>
+                            Available Seats
+                        </th>
+
+                        <th>
+                            Fare / Passenger
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var seat in Model.Seats)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    @seat.TravelClass
+                                </strong>
+                            </td>
+
+                            <td>
+                                @seat.TotalSeats
+                            </td>
+
+                            <td>
+                                @seat.BookedSeats
+                            </td>
+
+                            <td>
+                                @seat.AvailableSeats
+                            </td>
+
+                            <td>
+                                ₹@seat.Fare.ToString("N2")
+                            </td>
+
+                            <td>
+
+                                @if (seat.AvailableSeats > 0)
+                                {
+                                    <!-- DIRECTLY GO TO PASSENGER DETAILS -->
+
+                                    <a asp-page="/PassengerDetails"
+                                       asp-route-trainNumber="@Model.TrainNumber"
+                                       asp-route-trainName="@Model.TrainName"
+                                       asp-route-travelClass="@seat.TravelClass"
+                                       asp-route-journeyDate="@Model.JourneyDate.ToString("yyyy-MM-dd")"
+                                       asp-route-fromStation="@Model.FromStation"
+                                       asp-route-toStation="@Model.ToStation"
+                                       asp-route-departureTime="@Model.DepartureTime"
+                                       asp-route-arrivalTime="@Model.ArrivalTime"
+                                       class="btn btn-primary btn-sm">
+
+                                        Continue
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">
+                                        Sold Out
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- FARE INFORMATION -->
+
+        <div class="alert alert-info mt-3">
+
+            <strong>Fare Calculation</strong>
+
+            <hr />
+
+            <div>
+                Sleeper =
+                Distance × ₹1/km
+            </div>
+
+            <div>
+                3AC =
+                Distance × ₹2/km
+            </div>
+
+            <div>
+                2AC =
+                Distance × ₹2.50/km
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            Seat inventory is not configured for this train.
+        </div>
+    }
+
+</div>

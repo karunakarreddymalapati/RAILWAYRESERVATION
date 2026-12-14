@@ -1,0 +1,20 @@
+﻿@page
+@model RailwayReservation.Pages.Admin.DashboardModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center">Railway Admin Dashboard</h2>
+    <hr />
+
+    <div class="text-center mt-4">
+        <h4>Welcome, Admin!</h4>
+        <p>Manage railway trains and search between stations.</p>
+
+        <a asp-page="/Search" class="btn btn-primary btn-lg mt-3">
+            Search Trains
+        </a>
+    </div>
+</div>

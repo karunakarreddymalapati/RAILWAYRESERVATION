@@ -1,0 +1,228 @@
+﻿@page
+@model RailwayReservation.Pages.ConfirmedTicketModel
+
+@{
+    ViewData["Title"] = "Confirmed Ticket";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="card shadow">
+
+        <!-- Header -->
+        <div class="card-header bg-success text-white text-center py-3">
+            <h2 class="mb-0">🎫 Ticket Confirmed</h2>
+        </div>
+
+        <div class="card-body p-4">
+
+            @if (Model.Booking == null)
+            {
+                <div class="alert alert-danger text-center">
+                    <strong>Booking details not found.</strong>
+                </div>
+            }
+            else
+            {
+                <!-- Success Message -->
+                <div class="alert alert-success text-center">
+                    <h5 class="mb-1">
+                        ✅ Your ticket has been successfully confirmed!
+                    </h5>
+
+                    <span>
+                        Thank you for booking with Railway Reservation.
+                    </span>
+                </div>
+
+                <!-- Booking Information -->
+                <div class="row mb-3">
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Booking ID:</strong>
+                        @Model.Booking.BookingId
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Status:</strong>
+
+                        <span class="badge bg-success">
+                            @Model.Booking.Status
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Booking Reference -->
+                <div class="alert alert-primary text-center">
+
+                    <div class="fw-bold">
+                        Booking Reference
+                    </div>
+
+                    <h3 class="mb-0 mt-1">
+                        @Model.Booking.BookingReference
+                    </h3>
+
+                    <small>
+                        Please keep this 10-digit reference for future
+                        booking history and ticket cancellation.
+                    </small>
+
+                </div>
+
+                <hr />
+
+                <!-- Train Details -->
+                <h4 class="mb-3">🚆 Train Details</h4>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Train Number:</strong><br />
+                        @Model.Booking.Train?.TrainNumber
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Train Name:</strong><br />
+                        @Model.Booking.Train?.TrainName
+                    </div>
+
+                    <!-- IMPORTANT:
+                         Use Booking.FromStation instead of Train.FromStation -->
+                    <div class="col-md-6 mb-3">
+                        <strong>From:</strong><br />
+                        @Model.Booking.FromStation
+                    </div>
+
+                    <!-- IMPORTANT:
+                         Use Booking.ToStation instead of Train.ToStation -->
+                    <div class="col-md-6 mb-3">
+                        <strong>To:</strong><br />
+                        @Model.Booking.ToStation
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Journey Date:</strong><br />
+                        @Model.Booking.JourneyDate.ToString("dd-MM-yyyy")
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Travel Class:</strong><br />
+                        @Model.Booking.TravelClass
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <!-- Passenger Details -->
+                <h4 class="mb-3">👤 Passenger Details</h4>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead class="table-light">
+
+                            <tr>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Seat Number</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var passenger in Model.Booking.Passengers)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @passenger.PassengerName
+                                    </td>
+
+                                    <td>
+                                        @passenger.Age
+                                    </td>
+
+                                    <td>
+                                        @passenger.Gender
+                                    </td>
+
+                                    <td>
+                                        @passenger.SeatNumber
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <hr />
+
+                <!-- Contact Details -->
+                <h4 class="mb-3">📧 Contact Details</h4>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Passenger Email:</strong><br />
+                        @Model.Booking.PassengerEmail
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Phone:</strong><br />
+                        @Model.Booking.PhoneNumber
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <!-- Fare -->
+                <div class="text-end mt-4">
+
+                    <h3 class="text-success">
+                        Total Fare:
+                        ₹@Model.Booking.TotalFare.ToString("N2")
+                    </h3>
+
+                </div>
+
+                <hr />
+
+                <!-- Action Buttons -->
+                <div class="text-center mt-4">
+
+                    <a asp-page="/CancelTicket"
+                       asp-route-bookingId="@Model.Booking.BookingId"
+                       class="btn btn-danger me-2">
+                        ❌ Cancel Ticket
+                    </a>
+
+                    <a asp-page="/BookingHistory"
+                       class="btn btn-info text-white me-2">
+                        📋 Booking History
+                    </a>
+
+                    <a asp-page="/Index"
+                       class="btn btn-primary">
+                        🏠 Go to Home
+                    </a>
+
+                </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>

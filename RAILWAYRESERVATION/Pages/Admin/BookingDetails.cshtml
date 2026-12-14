@@ -1,0 +1,337 @@
+﻿@page "{id:int}"
+@model RailwayReservation.Pages.Admin.BookingDetailsModel
+
+@{
+    ViewData["Title"] = "Booking Details";
+}
+
+<div class="container mt-4">
+
+    @if (Model.Booking == null)
+    {
+        <div class="alert alert-danger">
+            Booking not found.
+        </div>
+
+        <a asp-page="/Admin/BookingHistory"
+           class="btn btn-secondary">
+
+            ← Back to Booking History
+
+        </a>
+    }
+    else
+    {
+        <div class="card shadow">
+
+            <div class="card-header bg-dark text-white">
+
+                <h2 class="mb-0">
+                    📋 Booking Details
+                </h2>
+
+            </div>
+
+            <div class="card-body">
+
+                <!-- BASIC BOOKING INFORMATION -->
+
+                <h4 class="mb-3">
+                    Booking Information
+                </h4>
+
+                <div class="row mb-4">
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>Booking ID</strong>
+
+                        <div class="form-control">
+                            @Model.Booking.BookingId
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>Booking Reference</strong>
+
+                        <div class="form-control">
+                            @Model.Booking.BookingReference
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>Status</strong>
+
+                        <div class="form-control">
+
+                            @if (Model.Booking.Status == "Confirmed")
+                            {
+                                <span class="badge bg-success">
+                                    Confirmed
+                                </span>
+                            }
+                            else if (Model.Booking.Status == "Cancelled")
+                            {
+                                <span class="badge bg-danger">
+                                    Cancelled
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    @Model.Booking.Status
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TRAIN INFORMATION -->
+
+                <h4 class="mb-3">
+                    Train Information
+                </h4>
+
+                <div class="row mb-4">
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>Train Number</strong>
+
+                        <div class="form-control">
+                            @Model.Booking.Train?.TrainNumber
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>Train Name</strong>
+
+                        <div class="form-control">
+                            @Model.Booking.Train?.TrainName
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>Travel Class</strong>
+
+                        <div class="form-control">
+                            @Model.Booking.TravelClass
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- JOURNEY INFORMATION -->
+
+                <h4 class="mb-3">
+                    Journey Information
+                </h4>
+
+                <div class="row mb-4">
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>From</strong>
+
+                        <div class="form-control">
+                            @Model.Booking.FromStation
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>To</strong>
+
+                        <div class="form-control">
+                            @Model.Booking.ToStation
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>Journey Date</strong>
+
+                        <div class="form-control">
+                            @Model.Booking.JourneyDate.ToString("dd-MM-yyyy")
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FARE INFORMATION -->
+
+                <h4 class="mb-3">
+                    Payment Information
+                </h4>
+
+                <div class="row mb-4">
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>Total Fare</strong>
+
+                        <div class="form-control">
+                            ₹@Model.Booking.TotalFare.ToString("N2")
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <strong>Booking Date</strong>
+
+                        <div class="form-control">
+                            @Model.Booking.BookingDate.ToString("dd-MM-yyyy HH:mm")
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSENGER DETAILS -->
+
+                <h4 class="mb-3">
+                    Passenger Details
+                </h4>
+
+                @if (Model.Booking.Passengers != null &&
+                     Model.Booking.Passengers.Count > 0)
+                {
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered">
+
+                            <thead class="table-dark">
+
+                                <tr>
+
+                                    <th>
+                                        Passenger
+                                    </th>
+
+                                    <th>
+                                        Name
+                                    </th>
+
+                                    <th>
+                                        Age
+                                    </th>
+
+                                    <th>
+                                        Gender
+                                    </th>
+
+                                    <th>
+                                        Coach
+                                    </th>
+
+                                    <th>
+                                        Seat Number
+                                    </th>
+
+                                    <th>
+                                        Berth Preference
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var passenger in Model.Booking.Passengers)
+                                {
+                                    <tr>
+
+                                        <td>
+                                            @(Model.Booking.Passengers.IndexOf(passenger) + 1)
+                                        </td>
+
+                                        <td>
+                                            @passenger.PassengerName
+                                        </td>
+
+                                        <td>
+                                            @passenger.Age
+                                        </td>
+
+                                        <td>
+                                            @passenger.Gender
+                                        </td>
+
+                                        <td>
+                                            @passenger.CoachNumber
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                @passenger.SeatNumber
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            @passenger.BerthPreference
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        No passenger information available.
+                    </div>
+                }
+
+
+                <!-- BUTTONS -->
+
+                <div class="mt-4">
+
+                    <a asp-page="/Admin/BookingHistory"
+                       class="btn btn-secondary">
+
+                        ← Back to Booking History
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

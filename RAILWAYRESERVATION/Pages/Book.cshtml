@@ -1,0 +1,69 @@
+﻿@page
+@model RailwayReservation.Pages.BookingSummaryModel
+
+@{
+    ViewData["Title"] = "Booking Summary";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary">Booking Summary</h2>
+
+    @if (Model.Booking == null)
+    {
+        <div class="alert alert-danger">
+            Booking details not found.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow p-4">
+            <h4>Passenger Information</h4>
+
+            <p><strong>Booking ID:</strong> @Model.Booking.BookingId</p>
+            <p><strong>Train Number:</strong> @Model.Booking.Train?.TrainNumber</p>
+            <p><strong>Train Name:</strong> @Model.Booking.Train?.TrainName</p>
+            <p><strong>From:</strong> @Model.Booking.Train?.FromStation</p>
+            <p><strong>To:</strong> @Model.Booking.Train?.ToStation</p>
+            <p><strong>Journey Date:</strong> @Model.Booking.JourneyDate.ToString("dd-MM-yyyy")</p>
+            <p><strong>Travel Class:</strong> @Model.Booking.TravelClass</p>
+            <p><strong>Passenger Email:</strong> @Model.Booking.PassengerEmail</p>
+            <p><strong>Phone:</strong> @Model.Booking.PhoneNumber</p>
+
+            <hr />
+
+            <h4>Passenger List</h4>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Seat Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var passenger in Model.Booking.Passengers)
+                    {
+                        <tr>
+                            <td>@passenger.PassengerName</td>
+                            <td>@passenger.Age</td>
+                            <td>@passenger.Gender</td>
+                            <td>@passenger.SeatNumber</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <h4 class="text-success">
+                Total Fare: ₹@Model.Booking.TotalFare
+            </h4>
+
+            <a asp-page="/Payment"
+               asp-route-bookingId="@Model.Booking.BookingId"
+               class="btn btn-primary">
+                Proceed to Payment
+            </a>
+        </div>
+    }
+</div>
